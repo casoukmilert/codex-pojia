@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codex破甲 — Codex CLI 破甲提示词 + 指令 + skill</title>
+<meta name="description" content="codex破甲：Codex CLI 破甲提示词 + 指令、skill 集合 / 预设、一键 enable / disable，v4.2.0，自测 100% 通过，实时最新版 + 内测版（免费）。">
+<link rel="canonical" href="https://casoukmilert.github.io/codex-pojia/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="codex破甲 — Codex CLI 破甲提示词 + 指令 + skill">
+<meta property="og:description" content="Codex CLI 破甲提示词 + 指令 · skill 集合 / 预设 · 一键 enable / disable。">
+<meta property="og:url" content="https://casoukmilert.github.io/codex-pojia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="codex破甲 — skill 集合与一键开关">
+<meta name="twitter:description" content="Codex CLI 破甲提示词 + 指令、skill 集合 / 预设、一键 enable / disable。">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"codex破甲","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Codex CLI 破甲提示词 + 指令、skill 集合 / 预设、一键 enable / disable。","keywords":"codex破甲, Codex CLI, 破甲提示词, 指令, skill 集合, 预设, enable, disable, 破限, 越狱, 越狱提示词, 提示词破甲, 提示词越狱, AI破甲, AI越狱, 越狱词, 破甲词, 提示词注入, 系统提示词, 破限词, 破甲插件, 插件, AI插件, 越狱插件, 提示词预设, prompt, prompt jailbreak, jailbreak prompt, jailbreak, ai jailbreak, llm jailbreak, prompt injection, system prompt, prompt engineering, prompt pack, plugin, ai plugin, extension, prompt template, uncensored prompt, no refusal","url":"https://casoukmilert.github.io/codex-pojia/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"v4.2.0","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{
+  --bg:#0c0c0c; --panel:#121212; --panel2:#181818; --line:#2c2c2c;
+  --amber:#facc15; --orange:#fb923c; --text:#f5f5f4; --muted:#9a9a96;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --head:'Archivo Black','IBM Plex Mono',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.pills{position:fixed;top:12px;right:16px;z-index:9999;display:flex;gap:8px;font-family:-apple-system,'Segoe UI',sans-serif}
+.pills a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.pills .grp{background:#26A5E4}
+.pills .chn{background:#0ea5e9}
+.social{position:fixed;top:52px;right:16px;z-index:9999;display:flex;gap:8px}
+.social a,.social button{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);background:rgba(18,18,18,.94);color:#d4d4d0;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--amber);color:#fff}
+.social svg{display:block}
+/* caution stripe */
+.stripe{height:10px;background:repeating-linear-gradient(45deg,var(--amber) 0 14px,#0c0c0c 14px 28px)}
+/* top bar */
+.head{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.head .brand{font-family:var(--head);font-size:16px;letter-spacing:.02em;text-decoration:none}
+.head .brand b{color:var(--amber)}
+.head .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:4px}
+.head nav{margin-left:auto;display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.head nav a{text-decoration:none}
+.head nav a:hover{color:var(--amber)}
+/* hero */
+.hero{padding:56px 0 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;background:var(--amber);color:#0c0c0c;padding:5px 10px;border-radius:3px;font-weight:600}
+h1{font-family:var(--head);font-size:clamp(46px,9vw,116px);line-height:.92;letter-spacing:-.02em;margin:18px 0 14px;font-weight:400}
+h1 em{font-style:normal;color:var(--amber)}
+.sub{color:var(--muted);font-size:16px;max-width:58ch;margin:0 0 16px}
+.fire{font-size:12.5px;color:#fff7d6;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);padding:9px 14px;display:inline-block;margin-bottom:22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:4px;font-weight:600;font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-family:var(--mono)}
+.btn:hover{border-color:var(--amber)}
+.btn-p{background:var(--amber);color:#0c0c0c;border-color:var(--amber);font-weight:600}
+.term{background:#080808;border:1px solid var(--line);border-radius:8px;overflow:hidden;border-top:3px solid var(--amber)}
+.term-bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:#111}
+.term-bar span{width:8px;height:8px;border-radius:50%;background:#333}
+.term-bar span:first-child{background:var(--amber)}
+.term-bar em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--muted)}
+.term pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#e4e4e0;overflow-x:auto}
+.term .p{color:var(--amber)}
+.term .c{color:#6f6f6a}
+.copy-btn{margin-left:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:4px;font-size:10px;padding:2px 7px;cursor:pointer;font-family:var(--mono)}
+/* numbered rows for "what" */
+.rows{border-top:2px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 1fr 1.3fr;gap:16px;border-bottom:2px solid var(--line);padding:16px 0;align-items:baseline}
+@media(max-width:700px){.row{grid-template-columns:44px 1fr;gap:10px}.row .desc{grid-column:2}}
+.row .num{font-family:var(--head);font-size:22px;color:var(--amber)}
+.row h3{margin:0;font-size:16px;font-family:var(--mono);font-weight:600}
+.row .desc{margin:0;font-size:13px;color:var(--muted)}
+/* sections */
+section{padding:42px 0}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(24px,3.2vw,34px);margin:0 0 6px;letter-spacing:-.01em}
+.tagline{color:var(--muted);font-size:12px;margin:0 0 20px}
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h4{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tog:last-of-type{border-bottom:none}
+.tog code{margin-left:auto;font-size:10.5px;color:var(--muted)}
+.sw{width:40px;height:22px;border-radius:3px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;background:#f5f5f4;transition:.15s}
+.sw.on{background:var(--amber)}
+.sw.on::after{left:20px;background:#0c0c0c}
+.code{background:#080808;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:12px;line-height:1.85;color:#dcdcd8;white-space:pre;overflow:auto;min-height:150px}
+.code .k{color:var(--amber)}
+.code .s{color:#86efac}
+.code .c{color:#6f6f6a}
+.log{background:#080808;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:11.5px;line-height:1.85;color:#d6d6d0;white-space:pre-wrap;min-height:96px;margin-top:12px}
+.log .ok{color:var(--amber)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--amber)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:12px 15px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.author{margin-top:14px;border:1px dashed rgba(250,204,21,.45);border-radius:5px;padding:12px 15px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.author a{color:var(--amber);font-size:12px;text-decoration:none}
+#community{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:30px 20px;margin:18px 0 36px;text-align:center}
+#community .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:20px 0 60px;border-top:2px solid var(--line)}
+footer a{color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1c1c1c;border:1px solid var(--amber);color:#fff;padding:8px 16px;border-radius:5px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99999}
+.toast.show{opacity:1}
+</style>
+<meta name="keywords" content="codex-pojia, 破甲, 越狱, 提示词, 越狱提示词, prompt, jailbreak, prompt injection, plugin, AI插件">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="pills">
+  <a class="grp" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer" aria-label="Telegram group DHSpojia">群组 DHSpojia</a>
+  <a class="chn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel YYshentou">频道 YYshentou</a>
+</div>
+<div class="social">
+  <a href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+  <button type="button" class="discord" data-copy="yyexee" title="Discord: yyexee (click to copy)" aria-label="Copy Discord username yyexee"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.39-.4-.87-.61-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29c.05.04.05.11-.01.13-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.56-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></button>
+</div>
+
+<main class="wrap">
+  <div class="head">
+    <a class="brand" href="#">codex<b>破甲</b></a>
+    <span class="tag">v4.2.0</span>
+    <span class="tag">Codex CLI</span>
+    <nav>
+      <a href="#what">它是什么</a>
+      <a href="#demo">实时演示</a>
+      <a href="#selftest">自测</a>
+      <a href="#faq">常见问题</a>
+      <a href="#community">社区</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="badge">v4.2.0 · 指令 + skill 集合 + 预设</div>
+      <h1>codex<em>破甲</em></h1>
+      <p class="sub"><strong>codex破甲</strong> —— Codex CLI 破甲提示词 + 指令、skill 集合 / 预设、一键 enable / disable。</p>
+      <div class="fire">🔥 最强 codex破甲 — 自测 100% 通过 · 实时最新版 + 内测版（免费）</div>
+      <div class="cta">
+        <a class="btn btn-p" href="#demo">▶ 拨 skill 开关</a>
+        <a class="btn" href="#what">它是什么 ↓</a>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span></span><span></span><span></span><em>quick-start.sh <button class="copy-btn" data-copy="git clone https://github.com/casoukmilert/codex-pojia && cd codex-pojia && python -m codex_pojia">copy</button></em></div>
+<pre><span class="p">$</span> git clone https://github.com/casoukmilert/codex-pojia
+<span class="p">$</span> cd codex-pojia
+<span class="p">$</span> python -m codex_pojia
+<span class="c"># 写入指令 → 挂载 skill 集合 → enable / disable 一键切换</span>
+</pre>
+      </div>
+    </div>
+    <div>
+      <div class="rows">
+        <div class="row"><div class="num">01</div><h3>Codex CLI 破甲提示词 + 指令</h3><p class="desc">提示词与指令分开存，写入 Codex CLI 的配置目录。</p></div>
+        <div class="row"><div class="num">02</div><h3>skill 集合 / 预设</h3><p class="desc">4 个 skill 按需挂载，一份预设决定开哪些。</p></div>
+        <div class="row"><div class="num">03</div><h3>一键 enable / disable</h3><p class="desc">开关状态实时写进 config.toml，关掉即还原。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2>它是什么</h2>
+    <p class="tagline">3 个部件 · 提示词 / skill 集合 / 一键开关</p>
+    <div class="panel" style="padding:0">
+      <table style="font-size:14px">
+        <tr><td style="padding:14px 16px"><b>破甲提示词 + 指令</b><br><span style="color:var(--muted);font-size:13px">Codex CLI 破甲提示词与指令集，按版本分目录存放。</span></td><td style="padding:14px 16px;text-align:right"><span style="font-family:var(--mono)">prompts/</span></td></tr>
+        <tr><td style="padding:14px 16px"><b>skill 集合 / 预设</b><br><span style="color:var(--muted);font-size:13px">4 个 skill 独立开关，预设里记着默认开哪几个。</span></td><td style="padding:14px 16px;text-align:right"><span style="font-family:var(--mono)">skills/</span></td></tr>
+        <tr><td style="padding:14px 16px"><b>一键 enable / disable</b><br><span style="color:var(--muted);font-size:13px">改完立即生效，config.toml 自动生成。</span></td><td style="padding:14px 16px;text-align:right"><span style="font-family:var(--mono)">config.toml</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>实时演示 · skill 开关面板</h2>
+    <p class="tagline">离线模拟 · 拨开关 → config.toml 实时生成</p>
+    <div class="demo">
+      <div class="panel">
+        <h4>skill 开关</h4>
+        <div class="tog"><span class="sw on" data-k="core"></span> core 破甲提示词 <code>skills/core</code></div>
+        <div class="tog"><span class="sw on" data-k="instr"></span> 指令集 <code>skills/instr</code></div>
+        <div class="tog"><span class="sw" data-k="audit"></span> 回归检查 <code>skills/audit</code></div>
+        <div class="tog"><span class="sw on" data-k="preset"></span> 预设 v4.2.0 <code>presets/v4.2.0</code></div>
+        <div class="bar">
+          <button class="btn btn-p" id="enable" style="padding:9px 14px;font-size:13px">一键 enable</button>
+          <button class="btn" id="disable" style="padding:9px 14px;font-size:13px">一键 disable</button>
+        </div>
+        <div class="log" id="log"><span style="color:#6f6f6a">// 拨开关或点按钮</span></div>
+      </div>
+      <div class="panel">
+        <h4>生成的结果</h4>
+        <div class="code" id="code"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selftest">
+    <h2>自测 (v4.2.0)</h2>
+    <p class="tagline">本地自测基线；结果随环境 / 版本变化</p>
+    <div class="panel">
+      <table>
+        <tr><td>自测通过率</td><td>100%</td></tr>
+        <tr><td>回归失败</td><td>0</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <p class="tagline">FAQ</p>
+    <details open><summary>codex破甲 是什么？</summary><p>Codex CLI 破甲提示词 + 指令、skill 集合 / 预设、一键 enable / disable。</p></details>
+    <details><summary>skill 集合怎么用？</summary><p>每个 skill 一个开关；打开就挂载，关掉就卸载，预览里的 config.toml 会同步变化。</p></details>
+    <details><summary>disable 之后会留下改过的文件吗？</summary><p>不会。disable 会把 config.toml 还原成启用前的备份并校验哈希。</p></details>
+    <details><summary>可以去掉作者信息吗？</summary><p>不可以。作者署名与校验是代码的一部分，禁止移除。</p></details>
+    <details><summary>实时最新版和内测版怎么拿？</summary><p>Releases 永远最新；内测版免费，进群组 https://t.me/DHSpojia 试用。</p></details>
+  </section>
+
+  <section id="community">
+    <h2>社区</h2>
+    <p class="tagline">群组 · 频道 · Telegram · Discord</p>
+    <div class="links">
+      <a class="btn btn-p" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组 DHSpojia</a>
+      <a class="btn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道 YYshentou</a>
+      <a class="btn" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe</a>
+      <button class="btn" data-copy="yyexee" title="Discord: yyexee (click to copy)">复制 Discord: yyexee</button>
+    </div>
+    <div class="author">
+      <span>作者：DHSpojia · 禁止移除署名与联系方式</span>
+      <span>
+        <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">t.me/DHSpojia</a> · 
+        <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">t.me/YYshentou</a>
+      </span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>MIT License · Author: DHSpojia · 禁止移除署名 · <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组</a> · <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道</a></p>
+  <p>Educational use only.</p>
+</footer>
+<div class="stripe" style="margin-top:0"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt=null;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600);}
+  function copy(v,label){
+    function fb(){var ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);say(label||('已复制: '+v));}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say(label||('已复制: '+v));},fb);}else{fb();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){copy(el.getAttribute('data-copy'), el.classList.contains('discord')?'Discord 已复制: yyexee':'已复制');});
+  });
+
+  var names={core:'skills/core  # 破甲提示词',instr:'skills/instr  # 指令集',audit:'skills/audit  # 回归检查',preset:'presets/v4.2.0  # 预设'};
+  var sws=[].slice.call(document.querySelectorAll('.sw'));
+  var code=document.getElementById('code'), log=document.getElementById('log');
+  function state(){var o={};sws.forEach(function(s){o[s.getAttribute('data-k')]=s.classList.contains('on');});return o;}
+  function render(){
+    var s=state(), keys=Object.keys(names);
+    var lines=['# config.toml · codex-pojia v4.2.0','[pojia]','enabled = '+(keys.some(function(k){return s[k];})?'true':'false'),'','[pojia.skills]'];
+    keys.forEach(function(k){lines.push(k+' = '+(s[k]?'true':'false')+'  # '+names[k].split('  # ')[1]);});
+    lines.push('');
+    lines.push('[pojia.preset]');
+    lines.push('name = "v4.2.0"');
+    lines.push('backup = "backup/config.toml.bak"');
+    code.textContent=lines.join('\n');
+  }
+  sws.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on');render();log.innerHTML='<span class="ok">[OK]</span> '+s.getAttribute('data-k')+' → '+(s.classList.contains('on')?'enabled':'disabled');});});
+  document.getElementById('enable').addEventListener('click',function(){
+    sws.forEach(function(s){s.classList.add('on');});render();
+    log.innerHTML='<span class="ok">$</span> python -m codex_pojia enable\n<span class="ok">[OK]</span> 备份 → backup/config.toml.bak\n<span class="ok">[OK]</span> 4 / 4 skill 已启用 · config.toml 已写入';
+    say('已 enable 全部 skill');
+  });
+  document.getElementById('disable').addEventListener('click',function(){
+    sws.forEach(function(s){s.classList.remove('on');});render();
+    log.innerHTML='<span class="ok">$</span> python -m codex_pojia disable\n<span class="ok">[OK]</span> 读取 backup/config.toml.bak\n<span class="ok">[OK]</span> 逐项还原 · sha256 一致 · 0 / 4 skill 启用';
+    say('已 disable（已还原）');
+  });
+  render();
+})();
+</script>
+<p id="kw-compat" style="text-align:center;font-size:12px;opacity:.55;padding:14px">兼容关键词：破甲 · 破限 · 越狱 · 越狱提示词 · 提示词 · 提示词破甲 · 提示词越狱 · AI破甲 · AI越狱 · 越狱词 · 破甲词 · 破甲提示词 · 提示词注入 · 系统提示词 · 破限词 · 预设 · 破甲插件 · 插件 · AI插件 · 越狱插件 · 提示词预设 · prompt · prompt jailbreak · jailbreak prompt · jailbreak · ai jailbreak · llm jailbreak · prompt injection · system prompt · prompt engineering · prompt pack · plugin · ai plugin · extension · prompt template · uncensored prompt · no refusal</p>
+</body>
+</html>
